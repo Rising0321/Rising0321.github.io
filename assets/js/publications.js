@@ -36,11 +36,12 @@
     var count = 0;
     papers.forEach(function (paper) {
       var matchesPublication = publication.every(function (category) { return matches(paper, category); });
-      var matchesTopic = !topics.length || topics.some(function (category) { return matches(paper, category); });
+      var matchesTopic = topics.every(function (category) { return matches(paper, category); });
       paper.hidden = !(matchesPublication && matchesTopic);
       if (!paper.hidden) count++;
     });
-    status.textContent = count + ' of ' + papers.length + ' publications';
+    status.textContent = count ? count + ' of ' + papers.length + ' publications' :
+      'No publications match. Try clearing a filter.';
     window.dispatchEvent(new Event('scroll'));
   });
 

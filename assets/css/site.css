@@ -263,60 +263,81 @@ main {
 
 .publication-filters {
   display: grid;
-  gap: 0.55rem;
-  margin-bottom: 0.85rem;
+  margin: 0.25rem 0 0.85rem;
+  padding: 0.2rem 0;
+  border-bottom: 1px solid var(--line);
 }
 
 .publication-filter-row {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: 5.45rem minmax(0, 1fr);
   align-items: center;
-  gap: 0.4rem;
+  gap: 0.65rem;
+  padding: 0.55rem 0;
+}
+
+.publication-filter-row + .publication-filter-row {
+  border-top: 1px solid var(--line);
 }
 
 .publication-filter-label {
-  flex: 0 0 9.5rem;
   color: var(--ink);
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  font-weight: 600;
+  font: 600 0.81rem/1.25 system-ui, sans-serif;
+}
+
+.publication-filter-label small {
+  display: block;
+  color: var(--ink-muted);
+  font: 500 0.65rem/1.4 var(--font-mono);
+}
+
+.publication-filter-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
 }
 
 @media (max-width: 600px) {
-  .publication-filter-label { flex-basis: 100%; }
+  .publication-filter-row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.4rem;
+  }
+  .publication-filter-label small { display: inline; }
 }
 
 .publication-filters[hidden],
 .paper-card[hidden] { display: none; }
 
 .publication-filters button {
-  appearance: none;
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  max-width: 100%;
-  padding: 0.4rem 0.45rem;
-  border: 1px solid var(--line);
-  border-radius: 0;
+  min-height: 36px;
+  padding: 0.35rem 0.45rem;
+  border: 1px solid #d6d2ca;
+  border-radius: 3px;
   background: transparent;
   color: var(--ink-muted);
-  font-family: var(--font-mono);
-  font-size: 0.68rem;
-  line-height: 1.5;
-  text-align: left;
+  font: 500 0.7rem/1.3 system-ui, sans-serif;
+  white-space: nowrap;
   cursor: pointer;
 }
 
 .publication-filters button:hover {
-  border-color: var(--trajectory);
-  color: var(--trajectory);
+  border-color: #8c8982;
+  color: var(--ink);
 }
 
 .publication-filters button[aria-pressed="true"] {
-  background: var(--void);
-  border-color: var(--void);
-  color: var(--surface);
+  background: var(--filter-fill, #e8e4da);
+  border-color: var(--filter-border, #aaa294);
+  color: var(--ink);
+  box-shadow: inset 0 -2px var(--filter-border, #aaa294);
 }
+
+.publication-filters [data-filter="dynamic-graph-learning"] { --filter-fill: #dce9f4; --filter-border: #91acc4; }
+.publication-filters [data-filter="spatiotemporal-trajectories"] { --filter-fill: #dbece3; --filter-border: #8eaf9b; }
+.publication-filters [data-filter="urban-computing"] { --filter-fill: #f4e6cb; --filter-border: #bc9e68; }
+.publication-filters [data-filter="multimodal-llm"] { --filter-fill: #e9e1f4; --filter-border: #b2a0ca; }
+.publication-filters [data-filter="generative-model"] { --filter-fill: #f3e1e5; --filter-border: #c696a2; }
+.publication-filters [data-filter="user-simulation"] { --filter-fill: #f4e3d6; --filter-border: #c4a28a; }
 
 .publication-filters button:focus-visible {
   outline: 2px solid var(--trajectory);
