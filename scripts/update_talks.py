@@ -175,8 +175,9 @@ def main():
     if os.environ.get("GITHUB_STEP_SUMMARY"):
         with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as file:
             file.write(summary)
-    # Do not mask upstream failures as a successful full refresh.
-    return 1 if degraded else 0
+    # Scheduled runs keep the last good snapshot and report upstream problems as
+    # warnings. Manual runs still fail on incomplete data for troubleshooting.
+    return 1 if degraded and os.environ.get("GITHUB_EVENT_NAME") != "schedule" else 0
 
 
 if __name__ == "__main__":
