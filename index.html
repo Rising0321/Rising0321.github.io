@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Literata:opsz,wght@7..72,400;7..72,600&family=Syne:wght@600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/css/site.css?v=fb3f2f8262ae" />
+  <link rel="stylesheet" href="assets/css/site.css?v=559698ec339c" />
 </head>
 <body>
 
@@ -84,15 +84,23 @@
         <h2>Publications<span class="section-cn">（一些微小的工作）</span></h2>
       </header>
 
-      <div class="publication-filters" role="group" aria-label="Filter publications by research topic" hidden>
-        <button type="button" data-filter="all" aria-pressed="true" aria-controls="publication-list">All <span class="filter-count" aria-hidden="true"></span></button>
-        <button type="button" data-filter="first-author" aria-pressed="false" aria-controls="publication-list">First Author <span class="filter-count" aria-hidden="true"></span></button>
-        <button type="button" data-filter="dynamic-graph-learning" aria-pressed="false" aria-controls="publication-list">Dynamic Graph Learning <span class="filter-count" aria-hidden="true"></span></button>
-        <button type="button" data-filter="spatiotemporal-trajectories" aria-pressed="false" aria-controls="publication-list">Spatiotemporal Trajectories <span class="filter-count" aria-hidden="true"></span></button>
-        <button type="button" data-filter="urban-computing" aria-pressed="false" aria-controls="publication-list">Urban Computing <span class="filter-count" aria-hidden="true"></span></button>
-        <button type="button" data-filter="multimodal-llm" aria-pressed="false" aria-controls="publication-list">Multimodal LLM <span class="filter-count" aria-hidden="true"></span></button>
-        <button type="button" data-filter="generative-model" aria-pressed="false" aria-controls="publication-list">Generative Model <span class="filter-count" aria-hidden="true"></span></button>
-        <button type="button" data-filter="user-simulation" aria-pressed="false" aria-controls="publication-list">User Simulation <span class="filter-count" aria-hidden="true"></span></button>
+      <div class="publication-filters" hidden>
+        <div class="publication-filter-row" role="group" data-filter-group="publication" aria-labelledby="publication-filter-label">
+          <span id="publication-filter-label" class="publication-filter-label">Select by Publication</span>
+          <button type="button" data-filter="all" aria-pressed="true" aria-controls="publication-list">All</button>
+          <button type="button" data-filter="published" aria-pressed="false" aria-controls="publication-list">Published</button>
+          <button type="button" data-filter="first-author" aria-pressed="false" aria-controls="publication-list">First Author</button>
+        </div>
+        <div class="publication-filter-row" role="group" data-filter-group="topic" aria-labelledby="topic-filter-label">
+          <span id="topic-filter-label" class="publication-filter-label">Select by Topic</span>
+          <button type="button" data-filter="all" aria-pressed="true" aria-controls="publication-list">All</button>
+          <button type="button" data-filter="dynamic-graph-learning" aria-pressed="false" aria-controls="publication-list">Dynamic Graph</button>
+          <button type="button" data-filter="spatiotemporal-trajectories" aria-pressed="false" aria-controls="publication-list">GPS Trajectories</button>
+          <button type="button" data-filter="urban-computing" aria-pressed="false" aria-controls="publication-list">Urban Computing</button>
+          <button type="button" data-filter="multimodal-llm" aria-pressed="false" aria-controls="publication-list">Multimodal LLM</button>
+          <button type="button" data-filter="generative-model" aria-pressed="false" aria-controls="publication-list">Generative Model</button>
+          <button type="button" data-filter="user-simulation" aria-pressed="false" aria-controls="publication-list">User Simulation</button>
+        </div>
       </div>
       <p class="publication-count" role="status" aria-live="polite" aria-atomic="true"></p>
 
@@ -675,7 +683,7 @@
   <div id="lb-run-2014ln" class="lightbox-target"><a href="#" class="lightbox-close">close</a><img src="images/runs/2014李宁.jpg" alt="" /></div>
 
   <script src="assets/js/lightbox.js"></script>
-  <script src="assets/js/publications.js"></script>
+  <script src="assets/js/publications.js?v=414c928463ea"></script>
 <!-- talks:lightboxes:start -->
 <div id="lb-talk-0" class="lightbox-target"><a href="#" class="lightbox-close">close</a><img src="images/talks/GRPO.png" alt="【学习小记】：一个小时从强化学习0基础到理解GRPO" loading="lazy" /></div>
 <div id="lb-talk-1" class="lightbox-target"><a href="#" class="lightbox-close">close</a><img src="images/talks/Diffusion.png" alt="浅谈当下深度生成模型：从VAE、GAN、Diffusion、Flow Matching到世界模型" loading="lazy" /></div>
