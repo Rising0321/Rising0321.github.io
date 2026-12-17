@@ -40,12 +40,12 @@ class StatsTests(unittest.TestCase):
         self.assertEqual(signed["w_rid"], hashlib.md5((query + "test-key").encode()).hexdigest())
         self.assertEqual(signed["z"], "ab")
 
-    def test_video_uses_current_metadata_endpoint(self):
+    def test_video_uses_signed_metadata_endpoint(self):
         client = Mock()
         client.get.return_value = {"stat": {"view": 12, "like": 0, "favorite": 4}}
         talk = {"bvid": "example"}
         success, errors = refresh(talk, client, "now")
-        client.get.assert_called_once_with("/x/web-interface/wbi/view", bvid="example")
+        client.get.assert_called_once_with("/x/web-interface/wbi/view", signed=True, bvid="example")
         self.assertTrue(success)
         self.assertFalse(errors)
         self.assertEqual(talk["likes"], 0)

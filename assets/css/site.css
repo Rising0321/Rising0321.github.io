@@ -184,6 +184,12 @@ button:focus-visible {
 
 .hero-text .role span { color: var(--horizon); }
 
+.hero-text .role [lang="zh-CN"] {
+  display: block;
+  margin-top: 0.2rem;
+  color: inherit;
+}
+
 .hero-thesis {
   grid-column: 1 / -1;
   margin: 0.5rem 0 0;
@@ -192,6 +198,11 @@ button:focus-visible {
   font-size: 0.98rem;
   color: rgba(232, 236, 244, 0.82);
   max-width: 52em;
+}
+
+.hero-thesis [lang="zh-CN"] {
+  display: block;
+  margin-top: 0.4rem;
 }
 
 .hero-thesis em {
@@ -306,6 +317,7 @@ main {
 }
 
 .publication-filters[hidden],
+.publication-year[hidden],
 .paper-card[hidden] { display: none; }
 
 .publication-filters button {
@@ -352,12 +364,32 @@ main {
 }
 .publication-count:empty { display: none; }
 
-.paper-list,
+.publication-list,
+.publication-year,
 .project-list,
 .talk-list {
   display: flex;
   flex-direction: column;
   gap: 1.5rem;
+}
+
+.publication-list { gap: 2.5rem; }
+.publication-year { gap: 0.95rem; }
+
+.publication-year-title {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  margin: 0 0 0.15rem;
+  color: var(--ink);
+  font: 600 1.4rem/1.2 var(--font-body);
+}
+
+.publication-year-title::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(to right, var(--signal) 1.25rem, var(--line) 1.25rem);
 }
 
 .paper-card,
@@ -398,7 +430,7 @@ main {
   object-fit: cover;
 }
 
-.paper-body h3,
+.paper-body h4,
 .project-body h3,
 .talk-body h4 {
   font-family: var(--font-body);

@@ -2,6 +2,7 @@
   var section = document.getElementById('two');
   var filters = section.querySelector('.publication-filters');
   var papers = Array.from(section.querySelectorAll('.paper-card'));
+  var years = section.querySelectorAll('.publication-year');
   var status = section.querySelector('.publication-count');
   var publicationRow = filters.querySelector('[data-filter-group="publication"]');
   var topicRow = filters.querySelector('[data-filter-group="topic"]');
@@ -39,6 +40,9 @@
       var matchesTopic = topics.every(function (category) { return matches(paper, category); });
       paper.hidden = !(matchesPublication && matchesTopic);
       if (!paper.hidden) count++;
+    });
+    years.forEach(function (year) {
+      year.hidden = !year.querySelector('.paper-card:not([hidden])');
     });
     status.textContent = count ? count + ' of ' + papers.length + ' publications' :
       'No publications match. Try clearing a filter.';
