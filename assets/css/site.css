@@ -1,21 +1,21 @@
 /* Ruixing Zhang — world-model portfolio */
 
 :root {
-  --void: #0c1220;
-  --depth: #141e32;
-  --surface: #f3f0e8;
+  --void: #e0f2ee;
+  --depth: #d3ebe5;
+  --surface: #faf9f6;
   --surface-raised: #ffffff;
-  --ink: #1a2233;
-  --ink-muted: #5a6478;
-  --signal: #c4613a;
-  --signal-soft: rgba(196, 97, 58, 0.12);
-  --trajectory: #3d6fd4;
-  --trajectory-soft: rgba(61, 111, 212, 0.14);
-  --horizon: #e8c87a;
-  --line: rgba(12, 18, 32, 0.1);
+  --ink: #123734;
+  --ink-muted: #506362;
+  --signal: #076e67;
+  --signal-soft: #e0f2ee;
+  --trajectory: #076e67;
+  --trajectory-soft: #f1f4f3;
+  --horizon: #076e67;
+  --line: #d9e1dd;
   --radius: 10px;
   --radius-lg: 16px;
-  --shadow: 0 12px 40px rgba(12, 18, 32, 0.08);
+  --shadow: 0 8px 28px rgba(18, 55, 52, 0.06);
   --font-display: "Syne", system-ui, sans-serif;
   --font-body: "Literata", Georgia, serif;
   --font-mono: "JetBrains Mono", ui-monospace, monospace;
@@ -49,7 +49,7 @@ a {
   transition: color 0.2s;
 }
 
-a:hover { color: var(--signal); }
+a:hover { color: var(--ink); }
 
 a:focus-visible,
 button:focus-visible {
@@ -67,7 +67,7 @@ button:focus-visible {
   display: flex;
   align-items: center;
   justify-content: center;
-  background: rgba(243, 240, 232, 0.88);
+  background: rgba(250, 249, 246, 0.9);
   backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--line);
 }
@@ -100,7 +100,8 @@ button:focus-visible {
   position: relative;
   overflow-x: hidden;
   background: var(--void);
-  color: #e8ecf4;
+  color: var(--ink);
+  border-bottom: 1px solid var(--line);
   padding: 4.5rem 1.5rem 5rem;
 }
 
@@ -109,20 +110,20 @@ button:focus-visible {
   position: absolute;
   inset: 0;
   background:
-    linear-gradient(180deg, transparent 55%, rgba(232, 200, 122, 0.08) 100%),
+    linear-gradient(180deg, transparent 45%, rgba(250, 249, 246, 0.75) 100%),
     repeating-linear-gradient(
       0deg,
       transparent,
       transparent 39px,
-      rgba(61, 111, 212, 0.07) 39px,
-      rgba(61, 111, 212, 0.07) 40px
+      rgba(7, 110, 103, 0.06) 39px,
+      rgba(7, 110, 103, 0.06) 40px
     ),
     repeating-linear-gradient(
       90deg,
       transparent,
       transparent 39px,
-      rgba(61, 111, 212, 0.07) 39px,
-      rgba(61, 111, 212, 0.07) 40px
+      rgba(7, 110, 103, 0.06) 39px,
+      rgba(7, 110, 103, 0.06) 40px
     );
   pointer-events: none;
 }
@@ -145,8 +146,8 @@ button:focus-visible {
 .avatar-wrap {
   border-radius: 50%;
   overflow: hidden;
-  border: 2px solid rgba(232, 200, 122, 0.35);
-  box-shadow: 0 0 0 6px rgba(61, 111, 212, 0.12);
+  border: 2px solid #ffffff;
+  box-shadow: 0 0 0 6px rgba(7, 110, 103, 0.14);
 }
 
 .avatar-wrap img {
@@ -178,7 +179,7 @@ button:focus-visible {
   font-size: 0.78rem;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: rgba(232, 236, 244, 0.65);
+  color: var(--ink-muted);
   margin: 0;
 }
 
@@ -194,9 +195,9 @@ button:focus-visible {
   grid-column: 1 / -1;
   margin: 0.5rem 0 0;
   padding-top: 1.5rem;
-  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  border-top: 1px solid rgba(7, 110, 103, 0.18);
   font-size: 0.98rem;
-  color: rgba(232, 236, 244, 0.82);
+  color: var(--ink);
   max-width: 52em;
 }
 
@@ -323,7 +324,7 @@ main {
 .publication-filters button {
   min-height: 36px;
   padding: 0.35rem 0.45rem;
-  border: 1px solid #d6d2ca;
+  border: 1px solid var(--line);
   border-radius: 3px;
   background: transparent;
   color: var(--ink-muted);
@@ -333,23 +334,17 @@ main {
 }
 
 .publication-filters button:hover {
-  border-color: #8c8982;
+  border-color: var(--trajectory);
   color: var(--ink);
 }
 
 .publication-filters button[aria-pressed="true"] {
-  background: var(--filter-fill, #e8e4da);
-  border-color: var(--filter-border, #aaa294);
+  background: var(--signal-soft);
+  border-color: var(--trajectory);
   color: var(--ink);
-  box-shadow: inset 0 -2px var(--filter-border, #aaa294);
+  box-shadow: inset 0 -2px var(--trajectory);
 }
 
-.publication-filters [data-filter="dynamic-graph-learning"] { --filter-fill: #dce9f4; --filter-border: #91acc4; }
-.publication-filters [data-filter="spatiotemporal-trajectories"] { --filter-fill: #dbece3; --filter-border: #8eaf9b; }
-.publication-filters [data-filter="urban-computing"] { --filter-fill: #f4e6cb; --filter-border: #bc9e68; }
-.publication-filters [data-filter="multimodal-llm"] { --filter-fill: #e9e1f4; --filter-border: #b2a0ca; }
-.publication-filters [data-filter="generative-model"] { --filter-fill: #f3e1e5; --filter-border: #c696a2; }
-.publication-filters [data-filter="user-simulation"] { --filter-fill: #f4e3d6; --filter-border: #c4a28a; }
 
 .publication-filters button:focus-visible {
   outline: 2px solid var(--trajectory);
@@ -409,7 +404,7 @@ main {
 .paper-card:hover,
 .project-card:hover,
 .talk-card:hover {
-  border-color: rgba(61, 111, 212, 0.25);
+  border-color: rgba(7, 110, 103, 0.35);
   transform: translateY(-2px);
 }
 
@@ -473,7 +468,7 @@ main {
 
 .venue--preprint {
   background: var(--trajectory-soft);
-  color: var(--trajectory);
+  color: var(--ink-muted);
 }
 
 .paper-links,
@@ -533,7 +528,7 @@ main {
 .talk-views {
   font-family: var(--font-mono);
   font-size: 0.75rem;
-  color: #c4613a;
+  color: var(--signal);
 }
 
 .talk-note {
@@ -581,8 +576,8 @@ main {
 }
 
 .talk-links a:hover {
-  border-color: #00a1d6;
-  color: #00a1d6;
+  border-color: var(--trajectory);
+  color: var(--trajectory);
 }
 
 /* ── Marathon timeline ── */
@@ -607,7 +602,7 @@ main {
   top: 0.5rem;
   bottom: 0.5rem;
   width: 2px;
-  background: linear-gradient(180deg, var(--signal), var(--trajectory));
+  background: linear-gradient(180deg, var(--signal), #a9d8ce);
   border-radius: 1px;
 }
 
@@ -700,7 +695,7 @@ main {
 
 .contact-card {
   background: var(--void);
-  color: #d8dde8;
+  color: var(--ink);
   padding: 2rem 2.25rem;
   border-radius: var(--radius-lg);
   position: relative;
@@ -715,8 +710,8 @@ main {
     90deg,
     transparent,
     transparent 29px,
-    rgba(61, 111, 212, 0.06) 29px,
-    rgba(61, 111, 212, 0.06) 30px
+    rgba(7, 110, 103, 0.05) 29px,
+    rgba(7, 110, 103, 0.05) 30px
   );
   pointer-events: none;
 }
@@ -736,7 +731,7 @@ main {
   font-size: 0.82rem;
 }
 
-.contact-card a:hover { color: #fff; }
+.contact-card a:hover { color: var(--ink); text-decoration: underline; }
 
 .contact-links {
   display: flex;
@@ -773,7 +768,7 @@ main {
 .lightbox-target {
   position: fixed;
   inset: 0;
-  background: rgba(12, 18, 32, 0.92);
+  background: rgba(16, 36, 33, 0.92);
   z-index: 200;
   display: flex;
   align-items: center;
